@@ -1,0 +1,98 @@
+---
+title: "Account Setup"
+description: "Configure your OrderMonk workspace, team, and preferences"
+---
+
+## Workspace Configuration
+
+After completing the quickstart, take a few minutes to set up your workspace for the best experience.
+
+### Business Profile
+
+Navigate to **Settings** → **Business Profile** to configure:
+
+- **Business Name** — Displayed across the platform and in reports
+- **Business Address** — Used for shipping calculations and compliance
+- **Currency** — Set your default currency for pricing and reporting
+- **Timezone** — Ensures accurate reporting and scheduled tasks
+
+### Team Members
+
+OrderMonk supports team collaboration. Invite your team members to help manage your e-commerce operations.
+
+<Steps>
+<Step title="Go to team settings">
+  Navigate to **Settings** → **Team** in your dashboard.
+</Step>
+<Step title="Invite members">
+  Click **Invite Member** and enter their email address. Choose a role:
+
+  | Role | Permissions |
+  | --- | --- |
+  | **Owner** | Full access to all features, billing, and team management |
+  | **Admin** | Full access to all features except billing |
+  | **Manager** | Inventory, product, and order management |
+  | **Viewer** | Read-only access to dashboards and reports |
+</Step>
+<Step title="Manage access">
+  Members will receive an email invitation. You can modify roles or revoke access at any time from the Team settings page.
+</Step>
+</Steps>
+
+## Notification Preferences
+
+Stay on top of your business with customizable alerts.
+
+Navigate to **Settings** → **Notifications** to configure:
+
+<AccordionGroup>
+  <Accordion title="Price Alerts" icon="bell">
+    Get notified when a tracked product's price changes beyond your threshold. Set percentage or absolute price change triggers.
+  </Accordion>
+  <Accordion title="Stock Alerts" icon="warehouse">
+    Receive alerts when inventory levels drop below your reorder point on any connected platform.
+  </Accordion>
+  <Accordion title="Sync Notifications" icon="rotate">
+    Get notified about inventory sync status — successful syncs, failures, and conflicts.
+  </Accordion>
+  <Accordion title="PPC Performance Alerts" icon="chart-line">
+    Set up alerts for ACoS threshold breaches, budget utilization, and campaign performance changes.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  You can receive notifications via **email**, **in-app**, or both. Configure your preferred channels in **Settings** → **Notifications** → **Channels**.
+</Tip>
+
+## Data Import
+
+If you're migrating from another platform, you can import your existing data.
+
+### Supported Import Formats
+
+- **CSV** — Product catalog, inventory levels, and order history
+- **Excel (.xlsx)** — Same data types as CSV
+- **API** — Programmatic data import via our REST API
+
+### How to Import
+
+1. Navigate to **Settings** → **Data Import**
+2. Select the data type (Products, Inventory, Orders)
+3. Upload your file or configure API import
+4. Map your columns to OrderMonk fields
+5. Review and confirm the import
+
+<Warning>
+  Importing data will **merge** with your existing records. Duplicate products are matched by SKU. Review the preview carefully before confirming.
+</Warning>
+
+## What's Next?
+
+<CardGroup cols={2}>
+  <Card title="Connect Marketplaces" icon="plug" href="/guides/connecting-marketplaces">
+    Link all your sales channels for unified management.
+  </Card>
+  <Card title="Manage Inventory" icon="warehouse" href="/guides/inventory-management">
+    Set up multi-channel inventory sync.
+  </Card>
+</CardGroup>

@@ -1,0 +1,117 @@
+---
+title: "Inventory Management"
+description: "Sync and manage your inventory across all sales channels in real-time"
+---
+
+## Overview
+
+OrderMonk's Inventory Management keeps your stock levels accurate across every connected marketplace. No more overselling, no more manual updates — everything is synced automatically.
+
+## Key Features
+
+<Columns cols={3}>
+  <Card title="Real-Time Sync" icon="rotate">
+    Stock updates propagate to all channels instantly when changes occur.
+  </Card>
+  <Card title="SKU Mapping" icon="link">
+    Map products across platforms using SKU, ASIN, UPC, or custom identifiers.
+  </Card>
+  <Card title="Buffer Stock" icon="shield-check">
+    Reserve safety stock to prevent overselling during high-demand periods.
+  </Card>
+</Columns>
+
+## How Inventory Sync Works
+
+```mermaid
+graph LR
+    A[Sale on Amazon] --> B[OrderMonk]
+    B --> C[Update eBay Stock]
+    B --> D[Update WooCommerce Stock]
+    B --> E[Update Shopify Stock]
+    F[Manual Adjustment] --> B
+```
+
+When a sale occurs on any platform or you make a manual adjustment:
+
+1. OrderMonk receives the inventory change event
+2. Your central stock level is updated
+3. Updated quantities are pushed to all connected platforms
+4. Sync status is logged for audit trail
+
+## Managing Your Inventory
+
+### Viewing Inventory
+
+Navigate to **Inventory** in the main menu to see your complete product catalog with stock levels across all channels.
+
+| Column | Description |
+| --- | --- |
+| **SKU** | Your internal product identifier |
+| **Product Name** | Product title from primary marketplace |
+| **Total Stock** | Sum of all available inventory |
+| **Per-Channel** | Stock allocated to each platform |
+| **Status** | In Stock, Low Stock, or Out of Stock |
+
+### Updating Stock Levels
+
+You can update inventory in several ways:
+
+<AccordionGroup>
+  <Accordion title="Manual update" icon="pen">
+    Click on any product in the Inventory view, update the quantity, and click **Save**. Changes are pushed to all connected platforms.
+  </Accordion>
+  <Accordion title="Bulk update via CSV" icon="file-csv">
+    Go to **Inventory** → **Import** to upload a CSV file with SKU and quantity columns for bulk updates.
+  </Accordion>
+  <Accordion title="API update" icon="code">
+    Use the OrderMonk API to programmatically update inventory levels. See the [API Reference](/api-reference/introduction) for details.
+  </Accordion>
+  <Accordion title="Sync from platform" icon="rotate">
+    Click **Sync All Platforms** to pull the latest inventory data from all connected channels and reconcile.
+  </Accordion>
+</AccordionGroup>
+
+### SKU Mapping
+
+Products are matched across platforms using SKU mapping. OrderMonk supports:
+
+- **Automatic matching** — By SKU, UPC, EAN, or ASIN
+- **Manual mapping** — Link products manually in the product detail view
+- **Variant mapping** — Map size/color variants across different platform listing structures
+
+### Stock Rules
+
+Configure intelligent inventory rules in **Settings** → **Inventory Rules**:
+
+- **Buffer Stock** — Reserve a percentage or fixed number of units as safety stock
+- **Channel Allocation** — Allocate specific percentages to different channels
+- **Reorder Points** — Set minimum stock levels that trigger low-stock alerts
+- **Max Quantity** — Cap the quantity shown on specific platforms
+
+<Tip>
+  Use **Buffer Stock** during peak seasons (Black Friday, Prime Day) to prevent overselling due to sync delays.
+</Tip>
+
+## Sync Monitoring
+
+### Sync History
+
+View all sync events in **Inventory** → **Sync History**:
+
+- When each sync occurred
+- Which platforms were updated
+- How many products were affected
+- Any errors or conflicts
+
+### Handling Conflicts
+
+Occasionally, stock levels may conflict between platforms. When this happens:
+
+1. OrderMonk flags the conflict in **Sync History**
+2. You'll receive a notification (if enabled)
+3. Resolve by choosing which platform's value to use, or setting a manual override
+
+<Warning>
+  If sync errors persist, check your platform connection status in **Settings** → **Integrations**. An expired API token is the most common cause of sync failures.
+</Warning>

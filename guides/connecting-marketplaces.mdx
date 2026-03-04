@@ -1,0 +1,101 @@
+---
+title: "Connecting Marketplaces"
+description: "Link your e-commerce sales channels to OrderMonk for unified management"
+---
+
+## Overview
+
+OrderMonk supports integrations with major e-commerce marketplaces and platforms. Connecting a marketplace allows you to:
+
+- **Sync inventory** in real-time across all platforms
+- **Track products** and monitor pricing across channels
+- **Manage orders** from a single dashboard
+- **Analyze performance** with cross-platform reporting
+
+## Supported Platforms
+
+| Platform | Type | Auto-Sync | API Required |
+| --- | --- | --- | --- |
+| **Amazon** | Marketplace | ✅ | SP-API |
+| **eBay** | Marketplace | ✅ | eBay API |
+| **WooCommerce** | E-commerce Store | ✅ | REST API |
+| **Shopify** | E-commerce Store | ✅ | Admin API |
+
+## How to Connect a Marketplace
+
+<Steps>
+<Step title="Navigate to Integrations">
+  Go to **Settings** → **Integrations** in your OrderMonk dashboard. You'll see all available platform connectors.
+</Step>
+
+<Step title="Choose your platform">
+  Click **Connect** next to the platform you want to add. Each platform has its own authentication flow.
+</Step>
+
+<Step title="Authorize access">
+  Follow the platform-specific authorization steps:
+  - For **Amazon**: Log in to Seller Central and authorize the OrderMonk app
+  - For **eBay**: Sign in to eBay and grant API permissions
+  - For **WooCommerce**: Provide your store URL and generate API keys
+  - For **Shopify**: Install the OrderMonk app from the Shopify App Store
+</Step>
+
+<Step title="Configure sync settings">
+  After authorization, configure your sync preferences:
+  - **Sync frequency** — Real-time, every 15 min, hourly, or daily
+  - **SKU mapping** — How to match products across platforms
+  - **Inventory rules** — Buffer stock, channel-specific allocation
+  - **Price sync** — Whether to sync prices or manage independently
+</Step>
+
+<Step title="Initial sync">
+  OrderMonk will perform an initial sync to pull in all your products, inventory levels, and active orders. This may take a few minutes depending on catalog size.
+</Step>
+</Steps>
+
+<Info>
+  You can connect **multiple accounts** from the same platform (e.g., Amazon US + Amazon UK). Each account is treated as a separate channel.
+</Info>
+
+## Managing Connections
+
+### Viewing Connection Status
+
+All connected platforms are listed in **Settings** → **Integrations** with their current status:
+
+- 🟢 **Connected** — Active and syncing normally
+- 🟡 **Syncing** — Initial or bulk sync in progress
+- 🔴 **Disconnected** — Authentication expired or API error
+
+### Re-authenticating
+
+If a connection goes stale, click **Reconnect** to re-authorize. Your data and settings are preserved.
+
+### Disconnecting a Platform
+
+To remove a platform connection:
+
+1. Go to **Settings** → **Integrations**
+2. Click the **⋮** menu on the platform card
+3. Select **Disconnect**
+
+<Warning>
+  Disconnecting a platform **stops all syncing** for that channel. Your historical data is preserved, but no new updates will be pushed or pulled.
+</Warning>
+
+## Platform-Specific Guides
+
+<CardGroup cols={2}>
+  <Card title="Amazon" icon="amazon" href="/integrations/amazon">
+    Connect Amazon Seller Central with SP-API.
+  </Card>
+  <Card title="eBay" icon="ebay" href="/integrations/ebay">
+    Set up eBay marketplace integration.
+  </Card>
+  <Card title="WooCommerce" icon="wordpress" href="/integrations/woocommerce">
+    Connect your WooCommerce store.
+  </Card>
+  <Card title="Shopify" icon="shopify" href="/integrations/shopify">
+    Integrate with your Shopify store.
+  </Card>
+</CardGroup>

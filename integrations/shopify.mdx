@@ -1,0 +1,74 @@
+---
+title: "Shopify Integration"
+description: "Connect your Shopify store to OrderMonk"
+---
+
+## Overview
+
+OrderMonk integrates with Shopify through the Shopify Admin API. Sync your products, inventory, and orders alongside your other sales channels.
+
+## Prerequisites
+
+- An active **Shopify store** (any plan)
+- **Admin access** to your Shopify store
+
+## Connecting Shopify
+
+<Steps>
+<Step title="Go to Integrations">
+  Navigate to **Settings** → **Integrations** and click **Connect Shopify**.
+</Step>
+
+<Step title="Enter your store URL">
+  Provide your Shopify store URL (e.g., `yourstore.myshopify.com`).
+</Step>
+
+<Step title="Install the OrderMonk app">
+  You'll be redirected to Shopify to install the OrderMonk app. Click **Install app** to grant the necessary permissions:
+  - Read/write products
+  - Read/write inventory
+  - Read orders
+  - Read analytics
+</Step>
+
+<Step title="Configure sync settings">
+  After installation, configure your sync preferences in OrderMonk:
+  - **Inventory sync direction** — Bidirectional or one-way
+  - **Sync frequency** — Real-time (webhooks) or scheduled
+  - **Location mapping** — Map Shopify locations to OrderMonk warehouses
+</Step>
+</Steps>
+
+## Synced Data
+
+| Data Type | Direction | Frequency |
+| --- | --- | --- |
+| **Inventory** | ↔ Bidirectional | Real-time via webhooks |
+| **Products** | ← Pull from Shopify | On connect + daily |
+| **Orders** | ← Pull from Shopify | Via webhooks |
+| **Locations** | ← Pull from Shopify | On connect |
+
+## Shopify-Specific Features
+
+### Multi-Location Support
+If you use Shopify's multi-location inventory, OrderMonk maps each location separately and tracks stock per location.
+
+### Variant Mapping
+Shopify product variants are mapped to individual SKUs in OrderMonk for precise inventory tracking across channels.
+
+### Fulfillment Sync
+When orders are fulfilled on other channels, OrderMonk can update the corresponding Shopify order status.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="App installation failed">
+    Make sure you're using the **store owner** account or an account with **Apps** permission to install third-party apps.
+  </Accordion>
+  <Accordion title="Inventory discrepancy">
+    If Shopify and OrderMonk show different stock levels, click **Sync Now** in **Settings** → **Integrations** → **Shopify** to force a full reconciliation.
+  </Accordion>
+  <Accordion title="Webhooks not firing">
+    Check **Settings** → **Notifications** in your Shopify admin to ensure webhooks are active. If they were removed, reconnecting the integration will recreate them.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,84 @@
+---
+title: "WooCommerce Integration"
+description: "Connect your WooCommerce store to OrderMonk for seamless inventory and order sync"
+---
+
+## Overview
+
+OrderMonk integrates with WooCommerce through the WooCommerce REST API. Sync your store's products, inventory, and orders with your other sales channels.
+
+## Prerequisites
+
+- A **WordPress site with WooCommerce** installed and active
+- **Admin access** to your WordPress dashboard
+- WooCommerce REST API enabled (enabled by default)
+- WordPress site accessible via HTTPS
+
+## Connecting WooCommerce
+
+<Steps>
+<Step title="Go to Integrations">
+  Navigate to **Settings** → **Integrations** and click **Connect WooCommerce**.
+</Step>
+
+<Step title="Enter your store URL">
+  Provide your WooCommerce store URL (e.g., `https://yourstore.com`).
+</Step>
+
+<Step title="Generate API keys">
+  In your WordPress admin, go to **WooCommerce** → **Settings** → **Advanced** → **REST API**:
+
+  1. Click **Add Key**
+  2. Set the **Description** to "OrderMonk Integration"
+  3. Set **User** to your admin account
+  4. Set **Permissions** to **Read/Write**
+  5. Click **Generate API Key**
+  6. Copy the **Consumer Key** and **Consumer Secret**
+</Step>
+
+<Step title="Enter credentials in OrderMonk">
+  Paste the Consumer Key and Consumer Secret into OrderMonk and click **Connect**.
+</Step>
+
+<Step title="Initial sync">
+  OrderMonk pulls your product catalog, inventory levels, and recent orders. This takes 1–5 minutes depending on catalog size.
+</Step>
+</Steps>
+
+## Synced Data
+
+| Data Type | Direction | Frequency |
+| --- | --- | --- |
+| **Inventory** | ↔ Bidirectional | Real-time via webhooks |
+| **Products** | ← Pull from WooCommerce | On connect + daily |
+| **Orders** | ← Pull from WooCommerce | Via webhooks |
+| **Categories** | ← Pull from WooCommerce | On connect |
+
+## WooCommerce-Specific Features
+
+### Webhook-Based Sync
+OrderMonk sets up WooCommerce webhooks for real-time inventory and order updates, so changes appear instantly without polling.
+
+### Variable Products
+Full support for WooCommerce variable products — each variation is mapped as a separate SKU in OrderMonk's inventory system.
+
+### Stock Management
+When inventory changes in OrderMonk (e.g., a sale on Amazon), the WooCommerce stock level is updated immediately via the API, preventing overselling.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Connection refused">
+    Ensure your WordPress site is accessible via HTTPS and the WooCommerce REST API is not blocked by a security plugin or firewall.
+  </Accordion>
+  <Accordion title="Inventory not updating">
+    Check that **Manage stock** is enabled for your products in WooCommerce. Go to the product edit page → **Inventory** tab → Check **Manage stock?**
+  </Accordion>
+  <Accordion title="Webhook delivery failing">
+    Verify your site can send outbound HTTP requests. Some hosting providers block webhook delivery. Check **WooCommerce** → **Status** → **Logs** for webhook errors.
+  </Accordion>
+</AccordionGroup>
+
+<Warning>
+  If your WooCommerce site uses **basic authentication** or a security plugin that restricts API access, you may need to whitelist OrderMonk's IP addresses. Contact [support](mailto:support@ordermonk.com) for the current list.
+</Warning>

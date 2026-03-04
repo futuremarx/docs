@@ -1,0 +1,68 @@
+---
+title: "eBay Integration"
+description: "Connect your eBay seller account to OrderMonk"
+---
+
+## Overview
+
+OrderMonk connects to eBay through the eBay REST API, enabling inventory synchronization, product tracking, and order management across your eBay listings.
+
+## Prerequisites
+
+- An active **eBay seller account**
+- eBay listings you want to manage
+
+## Connecting eBay
+
+<Steps>
+<Step title="Go to Integrations">
+  Navigate to **Settings** → **Integrations** and click **Connect eBay**.
+</Step>
+
+<Step title="Select eBay site">
+  Choose your eBay marketplace:
+  - 🇺🇸 eBay.com (US)
+  - 🇬🇧 eBay.co.uk (UK)
+  - 🇩🇪 eBay.de (Germany)
+  - 🇦🇺 eBay.com.au (Australia)
+  - And more...
+</Step>
+
+<Step title="Authorize OrderMonk">
+  You'll be redirected to eBay's consent page. Sign in and grant OrderMonk access to your seller account data.
+</Step>
+
+<Step title="Initial sync">
+  OrderMonk will import your active listings, inventory, and recent orders. This typically takes 2–5 minutes.
+</Step>
+</Steps>
+
+## Synced Data
+
+| Data Type | Direction | Frequency |
+| --- | --- | --- |
+| **Inventory** | ↔ Bidirectional | Real-time |
+| **Products/Listings** | ← Pull from eBay | On connect + daily |
+| **Orders** | ← Pull from eBay | Every 15 min |
+
+## eBay-Specific Features
+
+### Listing Management
+View and monitor all your eBay listings from the OrderMonk dashboard, including auction and fixed-price formats.
+
+### Multi-Variation Support
+OrderMonk correctly handles eBay's multi-variation listings, mapping each variation to your internal SKU system.
+
+### Seller Level Monitoring
+Track your eBay seller performance metrics to maintain your seller level status.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Token expired">
+    eBay OAuth tokens expire periodically. If you see sync errors, go to **Settings** → **Integrations** → **eBay** and click **Reconnect** to re-authorize.
+  </Accordion>
+  <Accordion title="Listing not found">
+    Ensure the listing is **active**. Ended, sold, or draft listings are not synced until they become active.
+  </Accordion>
+</AccordionGroup>

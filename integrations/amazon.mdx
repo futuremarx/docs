@@ -1,0 +1,89 @@
+---
+title: "Amazon Integration"
+description: "Connect Amazon Seller Central to OrderMonk via SP-API"
+---
+
+## Overview
+
+OrderMonk integrates with Amazon Seller Central through the Selling Partner API (SP-API). This enables real-time inventory sync, product tracking, order management, and PPC analytics.
+
+## Prerequisites
+
+Before connecting, ensure you have:
+
+- An active **Amazon Seller Central** account (Professional plan)
+- **Brand Registry** (recommended, for enhanced data access)
+- Admin access to your Seller Central account
+
+## Connecting Amazon
+
+<Steps>
+<Step title="Go to Integrations">
+  Navigate to **Settings** → **Integrations** and click **Connect Amazon**.
+</Step>
+
+<Step title="Select marketplace">
+  Choose which Amazon marketplace(s) you want to connect:
+  - 🇺🇸 Amazon.com (US)
+  - 🇬🇧 Amazon.co.uk (UK)
+  - 🇩🇪 Amazon.de (Germany)
+  - 🇫🇷 Amazon.fr (France)
+  - 🇮🇳 Amazon.in (India)
+  - 🇯🇵 Amazon.co.jp (Japan)
+  - And more...
+</Step>
+
+<Step title="Authorize OrderMonk">
+  You'll be redirected to Amazon Seller Central. Log in and authorize the OrderMonk application. This grants access to:
+  - Product catalog and listings
+  - Inventory levels
+  - Orders and fulfillment
+  - Advertising (PPC) data
+  - Reports and analytics
+</Step>
+
+<Step title="Configure settings">
+  After authorization, configure your Amazon-specific settings:
+  - **FBA vs. FBM** — How to handle Fulfilled by Amazon vs. Merchant inventory
+  - **Sync frequency** — How often to pull/push data
+  - **SKU mapping** — Map Amazon ASINs to your internal SKUs
+</Step>
+</Steps>
+
+## Synced Data
+
+| Data Type | Direction | Frequency |
+| --- | --- | --- |
+| **Inventory** | ↔ Bidirectional | Real-time |
+| **Products** | ← Pull from Amazon | On connect + daily |
+| **Orders** | ← Pull from Amazon | Every 15 min |
+| **PPC Campaigns** | ← Pull from Amazon | Hourly |
+| **PPC Metrics** | ← Pull from Amazon | Daily |
+
+## Amazon-Specific Features
+
+### Buy Box Tracking
+Monitor Buy Box ownership for all your ASINs. Get alerts when you lose the Buy Box and see which competitor won it.
+
+### BSR Monitoring
+Track Best Sellers Rank (BSR) across categories for your products and competitors.
+
+### PPC Integration
+Full access to Sponsored Products, Sponsored Brands, and Sponsored Display campaign data. See [PPC Management](/guides/ppc-management) for details.
+
+### FBA Inventory
+Track FBA inventory levels, inbound shipments, and storage fees alongside your FBM stock.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Authorization failed">
+    Ensure you're logging in with the **primary account holder** credentials, not a sub-user. Sub-users may not have permission to authorize third-party apps.
+  </Accordion>
+  <Accordion title="Inventory not syncing">
+    Check that your Amazon API credentials haven't expired. Go to **Settings** → **Integrations** → **Amazon** and click **Test Connection**.
+  </Accordion>
+  <Accordion title="Missing PPC data">
+    PPC data requires the Advertising API scope. If you connected before this was added, you may need to re-authorize by clicking **Reconnect**.
+  </Accordion>
+</AccordionGroup>
